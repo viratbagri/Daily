@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Your Dailyhunt news feed, in one place.">
   <title>Dailyhunt — Your Daily News</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,36 +11,27 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="./" aria-label="Dailyhunt home"><span class="brand-mark">D</span><span>DAILYHUNT</span></a>
+    <a class="brand" href="./" aria-label="Home"><span class="brand-mark">D</span><span>DAILYHUNT</span></a>
     <nav class="categories" aria-label="News categories">
-      <button class="active" data-category="all">For you</button>
-      <button data-category="india">India</button>
-      <button data-category="world">World</button>
-      <button data-category="business">Business</button>
-      <button data-category="technology">Technology</button>
-      <button data-category="sports">Sports</button>
-      <button data-category="entertainment">Entertainment</button>
+      <button class="active" data-category="all">For you</button><button data-category="india">India</button><button data-category="world">World</button><button data-category="business">Business</button><button data-category="technology">Technology</button><button data-category="sports">Sports</button><button data-category="entertainment">Entertainment</button>
     </nav>
     <div class="header-actions">
-      <button class="icon-btn" id="searchToggle" aria-label="Search news">⌕</button>
-      <a class="sign-in" href="https://www.dailyhunt.com/" target="_blank" rel="noopener noreferrer">Sign in to Dailyhunt ↗</a>
+      <button class="icon-btn" id="searchToggle" aria-label="Search">⌕</button>
+      <a class="sign-in" href="https://www.dailyhunt.com/" target="_blank" rel="noopener noreferrer">Sign in / Open ↗</a>
     </div>
   </header>
-  <div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="Search headlines…" autocomplete="off" aria-label="Search headlines"></div>
+  <div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="Search headlines…" autocomplete="off"></div>
 
   <main>
-    <section class="intro"><div><span class="eyebrow">YOUR DAILY BRIEFING</span><h1>News that matters to you.</h1><p>Browse stories by topic. Sign in on Dailyhunt to access your personal feed.</p></div><a class="official-link" href="https://www.dailyhunt.com/" target="_blank" rel="noopener noreferrer">Open Dailyhunt ↗</a></section>
-    <div class="feed-notice" id="feedNotice" role="status" aria-live="polite"><span class="notice-dot"></span><div><strong>Connect your Dailyhunt feed</strong><p>This site needs an approved Dailyhunt content integration to show live and personalized stories. Your Dailyhunt password is never requested here.</p><a href="https://api-syndication.dailyhunt.in/" target="_blank" rel="noopener noreferrer">Learn about content syndication ↗</a></div></div>
+    <section class="intro"><div><span class="eyebrow">YOUR DAILY BRIEFING</span><h1>Latest news, in one place.</h1><p>Browse today’s headlines and open each complete story at its publisher.</p></div></section>
+
     <section class="section-heading"><h2 id="sectionTitle">Latest stories</h2><button id="refreshBtn">Refresh ↻</button></section>
-    <div class="loading" id="loading">Checking for available stories…</div>
+    <div class="loading" id="loading">Loading latest news…</div>
     <section class="news-grid" id="newsGrid" aria-live="polite"></section>
-    <div class="empty-state" id="emptyState" hidden><div class="empty-icon">◌</div><h2>No live stories are connected yet</h2><p>Once an authorized feed endpoint is configured, stories will appear here with their full details. You can still browse and sign in at Dailyhunt.</p><a class="official-link" href="https://www.dailyhunt.com/" target="_blank" rel="noopener noreferrer">Go to Dailyhunt ↗</a></div>
+    <div class="empty-state" id="emptyState" hidden><div class="empty-icon">◌</div><h2>No stories available</h2><p>News may be temporarily unavailable. Try refreshing or open Dailyhunt directly.</p><a class="official-link" href="https://www.dailyhunt.com/" target="_blank" rel="noopener noreferrer">Open Dailyhunt ↗</a></div>
   </main>
 
-  <dialog id="articleDialog" aria-labelledby="articleTitle">
-    <button class="dialog-close" id="dialogClose" aria-label="Close article">×</button>
-    <article id="dialogContent"></article>
-  </dialog>
+  <dialog id="articleDialog"><button class="dialog-close" id="dialogClose" aria-label="Close article">×</button><article id="dialogContent"></article></dialog>
   <script src="app.js"></script>
 </body>
 </html>
