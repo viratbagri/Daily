@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dailyhunt-inspired daily news app">
+  <title>Dailyhunt — Your Daily News</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    <a class="brand" href="#" aria-label="Dailyhunt home">
+      <span class="brand-mark">D</span>
+      <span>DAILYHUNT</span>
+    </a>
+    <nav class="categories" id="categories" aria-label="News categories">
+      <button class="active" data-category="Top Stories">Top Stories</button>
+      <button data-category="India">India</button>
+      <button data-category="World">World</button>
+      <button data-category="Business">Business</button>
+      <button data-category="Technology">Technology</button>
+      <button data-category="Sports">Sports</button>
+      <button data-category="Entertainment">Entertainment</button>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchToggle" aria-label="Search">⌕</button>
+      <button class="icon-btn" aria-label="Notifications">♧</button>
+      <button class="profile" aria-label="Profile">VB</button>
+    </div>
+  </header>
+
+  <div class="search-panel" id="searchPanel">
+    <input id="searchInput" type="search" placeholder="Search news, topics and publishers…" autocomplete="off">
+  </div>
+
+  <main>
+    <section class="ticker" aria-label="Breaking news">
+      <span class="live"><i></i> LIVE</span>
+      <p id="tickerText">Latest headlines across India and the world</p>
+    </section>
+
+    <section class="lead-layout">
+      <article class="hero-card" id="heroCard"></article>
+      <aside class="side-column">
+        <div class="section-heading"><h2>Top Headlines</h2><button id="refreshBtn">Refresh <span>↻</span></button></div>
+        <div id="headlineList"></div>
+      </aside>
+    </section>
+
+    <section class="latest-section">
+      <div class="section-heading"><h2>Latest News</h2><button id="viewAllBtn">View all →</button></div>
+      <div class="news-grid" id="newsGrid"></div>
+    </section>
+
+    <section class="official-banner">
+      <div>
+        <span class="eyebrow">READ MORE ON DAILYHUNT</span>
+        <h2>Explore the complete news experience</h2>
+      </div>
+      <a class="official-link" href="https://www.dailyhunt.com" target="_blank" rel="noopener">Open Dailyhunt ↗</a>
+    </section>
+
+    <section class="briefs">
+      <div class="section-heading"><h2>Evening Brief</h2></div>
+      <div class="brief-grid" id="briefGrid"></div>
+    </section>
+  </main>
+
+  <dialog id="articleDialog">
+    <button class="dialog-close" id="dialogClose" aria-label="Close">×</button>
+    <div id="dialogContent"></div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
