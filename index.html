@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dailyhunt — Your Daily News</title>
+  <meta name="description" content="Browse public news headlines from around the world.">
+  <title>Daily — Your Daily News</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
@@ -11,27 +12,50 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="./" aria-label="Home"><span class="brand-mark">D</span><span>DAILYHUNT</span></a>
+    <a class="brand" href="./" aria-label="Daily home"><span class="brand-mark">D</span><span>DAILY</span></a>
     <nav class="categories" aria-label="News categories">
-      <button class="active" data-category="all">For you</button><button data-category="india">India</button><button data-category="world">World</button><button data-category="business">Business</button><button data-category="technology">Technology</button><button data-category="sports">Sports</button><button data-category="entertainment">Entertainment</button>
+      <button class="active" data-category="all">For you</button>
+      <button data-category="india">India</button>
+      <button data-category="world">World</button>
+      <button data-category="business">Business</button>
+      <button data-category="technology">Technology</button>
+      <button data-category="sports">Sports</button>
+      <button data-category="entertainment">Entertainment</button>
     </nav>
     <div class="header-actions">
-      <button class="icon-btn" id="searchToggle" aria-label="Search">⌕</button>
-      <a class="sign-in" href="https://www.dailyhunt.com/" target="_blank" rel="noopener noreferrer">Sign in / Open ↗</a>
+      <button class="icon-btn" id="searchToggle" aria-label="Search news">⌕</button>
+      <button class="sign-in" id="accountButton" type="button">Sign in</button>
     </div>
   </header>
-  <div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="Search headlines…" autocomplete="off"></div>
+  <div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="Search headlines…" autocomplete="off" aria-label="Search headlines"></div>
 
   <main>
-    <section class="intro"><div><span class="eyebrow">YOUR DAILY BRIEFING</span><h1>Latest news, in one place.</h1><p>Browse today’s headlines and open each complete story at its publisher.</p></div></section>
-
-    <section class="section-heading"><h2 id="sectionTitle">Latest stories</h2><button id="refreshBtn">Refresh ↻</button></section>
-    <div class="loading" id="loading">Loading latest news…</div>
+    <section class="intro"><div><span class="eyebrow">YOUR DAILY BRIEFING</span><h1>News that matters to you.</h1><p>Browse public headlines for free. Select a story to read the full report from its publisher.</p></div></section>
+    <div class="source-note"><strong>Public news feed</strong><span>Headlines are gathered from Google News RSS. This is not Dailyhunt’s private or complete feed.</span></div>
+    <section class="section-heading"><h2 id="sectionTitle">Latest stories</h2><button id="refreshBtn" type="button">Refresh ↻</button></section>
+    <div class="loading" id="loading" role="status">Loading latest news…</div>
     <section class="news-grid" id="newsGrid" aria-live="polite"></section>
-    <div class="empty-state" id="emptyState" hidden><div class="empty-icon">◌</div><h2>No stories available</h2><p>News may be temporarily unavailable. Try refreshing or open Dailyhunt directly.</p><a class="official-link" href="https://www.dailyhunt.com/" target="_blank" rel="noopener noreferrer">Open Dailyhunt ↗</a></div>
+    <div class="empty-state" id="emptyState" hidden><div class="empty-icon">◌</div><h2 id="emptyTitle">No stories available</h2><p id="emptyMessage">The public news feed may be temporarily unavailable. Check your connection and try again.</p><button class="official-link" id="retryButton" type="button">Try again</button></div>
   </main>
 
-  <dialog id="articleDialog"><button class="dialog-close" id="dialogClose" aria-label="Close article">×</button><article id="dialogContent"></article></dialog>
+  <dialog id="accountDialog" class="account-dialog" aria-labelledby="accountTitle">
+    <button class="dialog-close" id="accountClose" type="button" aria-label="Close">×</button>
+    <form id="accountForm" class="account-copy">
+      <span class="eyebrow">YOUR DAILY PROFILE</span>
+      <h2 id="accountTitle">Sign in on this device</h2>
+      <p>This demo saves your profile only in this browser. It does not create a secure online account or store a password.</p>
+      <label for="displayName">Name</label><input id="displayName" name="name" required maxlength="60" autocomplete="name" placeholder="Your name">
+      <label for="emailAddress">Email</label><input id="emailAddress" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com">
+      <button class="official-link" type="submit">Continue</button>
+      <button class="text-button" id="signOutButton" type="button" hidden>Sign out on this device</button>
+      <p class="form-status" id="accountStatus" role="status"></p>
+    </form>
+  </dialog>
+
+  <dialog id="articleDialog" aria-labelledby="articleTitle">
+    <button class="dialog-close" id="dialogClose" type="button" aria-label="Close article">×</button>
+    <article id="dialogContent"></article>
+  </dialog>
   <script src="app.js"></script>
 </body>
 </html>
